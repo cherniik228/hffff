@@ -1,0 +1,130 @@
+<Window x:Class="практикаРауль.FriendWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Досье — лучшие друзья Бенджамина Нетаньяху"
+        Height="720" Width="1080"
+        MinHeight="560" MinWidth="860"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0.6,1">
+            <GradientStop Color="#0A1440" Offset="0"/>
+            <GradientStop Color="#12225E" Offset="0.55"/>
+            <GradientStop Color="#081031" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+    <Window.Resources>
+        <Style x:Key="GhostButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" CornerRadius="12" BorderThickness="1.5"
+                                BorderBrush="#5C6BF0" Background="#22306B" Padding="18,10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#3A4A9F"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid TextElement.Foreground="White">
+        <!-- ============ ФАЗА 1: подсчёт очков ============ -->
+        <Grid x:Name="ScorePhase" Margin="40">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock x:Name="ScoreCaption" Text="ОЦЕНКА" FontSize="22" FontWeight="SemiBold"
+                           HorizontalAlignment="Center" Opacity="0.85"/>
+                <TextBlock x:Name="ScoreValue" Text="0" FontSize="96" FontWeight="Bold"
+                           HorizontalAlignment="Center" Margin="0,6,0,2">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#FFD54F" BlurRadius="28" ShadowDepth="0"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                <TextBlock x:Name="ScorePointsLabel" Text="очков за военные преступления"
+                           FontSize="15" Opacity="0.75" HorizontalAlignment="Center" Margin="0,0,0,26"/>
+
+                <!-- Шкала заполнения очками -->
+                <Border Width="560" MaxWidth="720" Height="34" CornerRadius="17"
+                        Background="#1B2A5E" BorderBrush="#3A4A8F" BorderThickness="1"
+                        HorizontalAlignment="Center" ClipToBounds="True">
+                    <Grid>
+                        <Border x:Name="ScaleFill" CornerRadius="17" HorizontalAlignment="Left" Width="0">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#FF6D00" Offset="0"/>
+                                    <GradientStop Color="#FFD600" Offset="0.5"/>
+                                    <GradientStop Color="#00E676" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
+                        <TextBlock x:Name="ScalePercent" Text="0%" FontWeight="Bold" FontSize="15"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
+                    </Grid>
+                </Border>
+
+                <TextBlock x:Name="IdLine" FontSize="13" Opacity="0.6" Margin="0,22,0,0"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ============ ФАЗА 2: досье друзей ============ -->
+        <Grid x:Name="DossierPhase" Visibility="Hidden" Margin="40,28,40,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Фото Бенджамина Нетаньяху сверху по центру -->
+            <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,18">
+                <Border x:Name="NetanyahuFrame" Width="150" Height="150" CornerRadius="75"
+                        BorderThickness="3" HorizontalAlignment="Center" ClipToBounds="True"
+                        Background="#1B2A5E">
+                    <Border.BorderBrush>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#FFD54F" Offset="0"/>
+                            <GradientStop Color="#FF8F00" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.BorderBrush>
+                    <Image x:Name="NetanyahuImg" Stretch="UniformToFill"/>
+                </Border>
+                <TextBlock Text="БЕНДЖАМИН НЕТАНЬЯХУ" FontSize="20" FontWeight="Bold"
+                           HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                <TextBlock Text="лучшие друзья — официальное досье"
+                           FontSize="13" Opacity="0.7" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+            </StackPanel>
+
+            <!-- Список друзей (ячейки поднимаются вверх) -->
+            <ScrollViewer Grid.Row="1" x:Name="FriendScroller" VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="FriendList"/>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Оверлей места и фанфар -->
+        <Border x:Name="PlaceOverlay" Visibility="Hidden" Background="#AA050D2E">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock x:Name="PlaceMedal" Text="🥇" FontSize="84" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="PlaceText" Text="Вы на 1 месте!" FontSize="46" FontWeight="Bold"
+                           HorizontalAlignment="Center">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#FFD54F" BlurRadius="34" ShadowDepth="0"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                <TextBlock x:Name="PlaceSub" Text="" FontSize="16" Opacity="0.85"
+                           HorizontalAlignment="Center" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Кнопка возврата -->
+        <Button x:Name="BackBtn" Content="← Создать ещё друга" Style="{StaticResource GhostButton}"
+                Visibility="Hidden" HorizontalAlignment="Left" VerticalAlignment="Top"
+                Margin="18" Click="Back_Click"/>
+    </Grid>
+</Window>
