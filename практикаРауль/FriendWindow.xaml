@@ -93,7 +93,10 @@
                             <GradientStop Color="#FF8F00" Offset="1"/>
                         </LinearGradientBrush>
                     </Border.BorderBrush>
-                    <Image x:Name="NetanyahuImg" Stretch="UniformToFill"/>
+                    <Image x:Name="NetanyahuImg" Stretch="UniformToFill" Cursor="Hand"
+                           ToolTip="ЛКМ — выбрать своё фото, ПКМ — вернуть стандартное"
+                           MouseLeftButtonUp="NetanyahuPhoto_Click"
+                           MouseRightButtonUp="NetanyahuPhoto_Reset"/>
                 </Border>
                 <TextBlock Text="БЕНДЖАМИН НЕТАНЬЯХУ" FontSize="20" FontWeight="Bold"
                            HorizontalAlignment="Center" Margin="0,10,0,0"/>

@@ -1,6 +1,9 @@
+using System.IO;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using Microsoft.Win32;
 using практикаРауль.Data;
 
 namespace практикаРауль
@@ -74,8 +77,9 @@ namespace практикаРауль
         // ---------- Фаза 2: досье ----------
         private async void ShowDossier()
         {
-            NetanyahuImg.Source = Assets.Bitmap(
+            var standard = Assets.Bitmap(
                 Assets.Find("netanyahu.jpg", "netanyahu.png", "benjamin_netanyahu.jpg"), 400);
+            NetanyahuImg.Source = Assets.Bitmap(CustomPhotoFile, 400) ?? standard;
 
             DossierPhase.Visibility = Visibility.Visible;
             DossierPhase.Opacity = 0;
@@ -152,6 +156,44 @@ namespace практикаРауль
             var outAnim = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(400));
             outAnim.Completed += (_, _) => PlaceOverlay.Visibility = Visibility.Hidden;
             PlaceOverlay.BeginAnimation(OpacityProperty, outAnim);
+        }
+
+        // ---------- своё фото для Нетаньяху ----------
+        private static string CustomPhotoFile =>
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "netanyahu_custom.jpg");
+
+        /// <summary>Клик по фото Нетаньяху — выбрать своё изображение.</summary>
+        private void NetanyahuPhoto_Click(object sender, MouseButtonEventArgs e)
+        {
+            var dlg = new OpenFileDialog
+            {
+                Title = "Выберите своё фото",
+                Filter = "Изображения|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp|Все файлы|*.*"
+            };
+            if (dlg.ShowDialog(this) == true) SetNetanyahuPhoto(dlg.FileName);
+        }
+
+        /// <summary>Устанавливает своё фото: сразу в окне и сохраняет между запусками.</summary>
+        private void SetNetanyahuPhoto(string sourcePath)
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(CustomPhotoFile)!);
+                File.Copy(sourcePath, CustomPhotoFile, overwrite: true);
+            }
+            catch { /* если копирование не удалось — показываем фото из выбранного файла */ }
+
+            var bmp = Assets.Bitmap(CustomPhotoFile, 400) ?? Assets.Bitmap(sourcePath, 400);
+            if (bmp != null) NetanyahuImg.Source = bmp;
+        }
+
+        /// <summary>ПКМ по фото — вернуть стандартное изображение.</summary>
+        private void NetanyahuPhoto_Reset(object sender, MouseButtonEventArgs e)
+        {
+            try { if (File.Exists(CustomPhotoFile)) File.Delete(CustomPhotoFile); } catch { }
+            NetanyahuImg.Source = Assets.Bitmap(
+                Assets.Find("netanyahu.jpg", "netanyahu.png", "benjamin_netanyahu.jpg"), 400);
+            e.Handled = true;
         }
 
         // ---------- назад ----------
